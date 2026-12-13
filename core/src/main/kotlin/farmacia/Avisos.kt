@@ -28,5 +28,49 @@ package farmacia
  * Orden del resultado: por tipo (orden del enum TipoAviso) y dentro de cada tipo por id.
  */
 object Avisos {
-    fun delDia(resumen: Resumen, datos: Datos): List<Aviso> = TODO("T04")
+    fun delDia(resumen: Resumen, datos: Datos): List<Aviso> {
+        val hoy = resumen.hoy
+        val manana = hoy.plusDays(1)
+        fun nombre(id: String) = datos.medicamentos.firstOrNull { it.id == id }?.nombre ?: id
+        val criticos = resumen.estados.mapNotNull { e ->
+            val a = e.agotamiento ?: return@mapNotNull null
+            val dias = maxOf(0, java.time.temporal.ChronoUnit.DAYS.between(hoy, a))
+            if (dias >= datos.config.colchonDias) return@mapNotNull null
+            val persona = datos.medicamentos.firstOrNull { it.id == e.medicamentoId }?.let { m ->
+                datos.personas.firstOrNull { it.id == m.personaId }?.nombre
+            } ?: ""
+            Aviso("critico:${e.medicamentoId}", TipoAviso.STOCK_CRITICO, "Poco stock: ${nombre(e.medicamentoId)}",
+                "$persona: quedan $dias días", true)
+        }
+        val compra = resumen.visitas.firstOrNull()?.takeIf { v ->
+            v.fecha == hoy || v.fecha == manana || v.items.any { it.ventana.desde == hoy }
+        }?.let { v ->
+            val cuando = when (v.fecha) {
+                hoy -> "hoy"
+                manana -> "mañana"
+                else -> "%02d/%02d".format(v.fecha.dayOfMonth, v.fecha.monthValue)
+            }
+            val faltan = v.items.map { it.medicamentoId }.filter { id ->
+                datos.recetas.none { it.medicamentoId == id && it.estado == EstadoReceta.RECIBIDA }
+            }
+            var texto = v.items.joinToString { nombre(it.medicamentoId) }
+            if (faltan.isNotEmpty()) texto += ". Falta receta: " + faltan.joinToString { nombre(it) }
+            Aviso("compra", TipoAviso.COMPRAR, "Farmacia: $cuando", texto, v.items.any { it.urgencia != Urgencia.NORMAL })
+        }
+        val recetas = resumen.gestiones.groupBy { it.medicoId }.mapNotNull { (medicoId, lista) ->
+            val g = lista.minBy { it.fecha }
+            if (g.fecha != hoy && g.fecha != manana) return@mapNotNull null
+            val medico = datos.medicos.firstOrNull { it.id == medicoId }
+            val canal = when (medico?.canal) {
+                Canal.WHATSAPP -> "WhatsApp"
+                Canal.PRESENCIAL -> "turno presencial"
+                Canal.VIDEOLLAMADA -> "videollamada"
+                null -> ""
+            }
+            val cuando = if (g.fecha == hoy) "hoy" else "mañana"
+            Aviso("receta:$medicoId", TipoAviso.PEDIR_RECETA, "Pedir receta: ${medico?.nombre ?: medicoId}",
+                "$cuando, $canal: ${g.medicamentoIds.joinToString { nombre(it) }}", g.fecha == hoy && g.atrasada)
+        }
+        return (criticos + listOfNotNull(compra) + recetas).sortedWith(compareBy<Aviso> { it.tipo }.thenBy { it.id })
+    }
 }

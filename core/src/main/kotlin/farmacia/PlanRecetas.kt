@@ -23,5 +23,30 @@ import java.time.LocalDate
  * 4. Devolver ordenadas por (fecha, medicoId).
  */
 object PlanRecetas {
-    fun planificar(visitas: List<Visita>, datos: Datos, hoy: LocalDate): List<GestionReceta> = TODO("T03")
+    fun planificar(visitas: List<Visita>, datos: Datos, hoy: LocalDate): List<GestionReceta> {
+        data class Aparicion(val medicamentoId: String, val visita: LocalDate, val atrasada: Boolean)
+        val porMedico = mutableMapOf<String, MutableList<Pair<Aparicion, Ventana>>>()
+        val apariciones = visitas.sortedBy { it.fecha }.flatMap { v -> v.items.map { v.fecha to it } }
+            .groupBy { it.second.medicamentoId }
+        for ((medId, lista) in apariciones) {
+            val med = datos.medicamentos.firstOrNull { it.id == medId } ?: continue
+            val cubierta = datos.recetas.any { it.medicamentoId == medId && it.estado != EstadoReceta.USADA }
+            val medico = datos.medicos.firstOrNull { it.id == med.medicoId }
+            val anticipacion = (medico?.anticipacionDias ?: 0).toLong()
+            for ((v, item) in lista.drop(if (cubierta) 1 else 0)) {
+                val hasta = v.minusDays(anticipacion)
+                var desde = hasta.minusDays(datos.config.holguraRecetaDias.toLong())
+                medico?.noAntesDeDias?.let { desde = maxFecha(desde, v.minusDays(maxOf(it.toLong(), anticipacion))) }
+                val ventana = if (hasta.isBefore(hoy)) Ventana(hoy, hoy) else Ventana(maxFecha(desde, hoy), hasta)
+                val atrasada = hasta.isBefore(hoy) || (hasta == hoy && item.urgencia != Urgencia.NORMAL)
+                porMedico.getOrPut(med.medicoId) { mutableListOf() }.add(Aparicion(medId, v, atrasada) to ventana)
+            }
+        }
+        return porMedico.flatMap { (medicoId, lista) ->
+            agruparVentanas(lista).map { (fecha, grupo) ->
+                GestionReceta(medicoId, fecha, grupo.map { it.medicamentoId }.distinct().sorted(),
+                    grupo.minOf { it.visita }, grupo.any { it.atrasada })
+            }
+        }.sortedWith(compareBy<GestionReceta> { it.fecha }.thenBy { it.medicoId })
+    }
 }

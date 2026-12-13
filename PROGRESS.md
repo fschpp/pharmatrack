@@ -2,22 +2,21 @@
 <!-- Generado por scripts/estado.py: editar progreso/<ID>.md, no este archivo. -->
 
 ## Current Focus
-Siguiente: T00 · Dejar el repo compilando en GitHub.
+Siguiente: T05 · Formato de archivo y fusión.
 
 ## Todo List
 ### [ ] Todo
-- [ ] T00 · Dejar el repo compilando en GitHub: lista
-- [ ] T01 · Consumo y stock: espera T00
+- [ ] T01 · Consumo y stock: lista
 - [ ] T02 · Plan de compras y agrupación: espera T01
-- [ ] T03 · Pedidos de receta: espera T00
-- [ ] T04 · Avisos del día: espera T00
-- [ ] T05 · Formato de archivo y fusión: espera T00
-- [ ] T06 · Conversión de datos: espera T00
+- [ ] T03 · Pedidos de receta: lista
+- [ ] T04 · Avisos del día: lista
+- [ ] T05 · Formato de archivo y fusión: lista
+- [ ] T06 · Conversión de datos: lista
 - [ ] T07 · Repositorio y acciones: espera T01, T05, T06
-- [ ] T08 · Textos y contenido de la pantalla Hoy: espera T00
+- [ ] T08 · Textos y contenido de la pantalla Hoy: lista
 - [ ] T09 · Sincronizador: espera T05
 - [ ] T10 · Prueba integral de tres meses: espera T02, T03, T04, T07
-- [ ] T11 · App de diagnóstico de Drive: espera T00, T05
+- [ ] T11 · App de diagnóstico de Drive: espera T05
 - [ ] H2 · Probar Drive en los dos celulares (persona): espera T11
 - [ ] T12 · Esqueleto de la app: espera T07, T11
 - [ ] T13 · Pantalla Hoy y flujo receta-compra: espera T02, T03, T08, T12
@@ -35,9 +34,15 @@ Siguiente: T00 · Dejar el repo compilando en GitHub.
 - [x] Planificación: contratos, especificaciones, pruebas de aceptación y fichas de tareas (2026-12-08)
 - [x] Kit completo: CLAUDE.md, README.md, PLAN.md, estado de ramas en estado.py y ensayo de T05 con una sesión nueva (2026-12-10)
 - [x] H1 · Crear el repositorio y cargar la clave de firma
+- [x] T00 · Dejar el repo compilando en GitHub (2026-12-13, tarea/T00)
 
 ## Latest Blockers/Discoveries
 - (H1) El repositorio existe (si este archivo está en él, el kit ya fue subido). La clave de firma va en el secreto FIRMA_BASE64: si CI informa "firma: temporal", falta cargarlo (README, paso H1).
+- (T00) arranque: primera corrida de CI en main salió en rojo; reviso el log
+- (T00) CI en main falló con HTTP 429 de repo.maven.apache.org (limitación a los runners de GitHub); el resto (plan, núcleo, firma) pasó
+- (T00) agregué el espejo de Maven Central de Google en settings.gradle.kts antes de mavenCentral()
+- (T00) versiones que compilaron en CI: AGP 8.13.0, Gradle 8.14.3, Kotlin 2.2.20, BOM de Compose 2025.12.00, Java 17
+- (T00) firma del informe: temporal (falta cargar el secreto FIRMA_BASE64)
 - Desde una sesión de Claude no se llega a Maven ni a Google: la parte Android se compila solo en GitHub Actions.
 - El núcleo se compila y prueba en la sesión con `kotlin-compiler` de npm (`bash scripts/verificar.sh T01`).
 - Las versiones de Gradle y de las bibliotecas Android todavía no se compilaron nunca: eso lo confirma T00.

@@ -13,7 +13,13 @@ object CalculoStock {
      * - CadaNDias(n): si (días entre inicio y dia) % n == 0.
      * Suma todas las pautas recibidas (el que llama ya filtró por medicamento).
      */
-    fun dosisDelDia(pautas: List<Pauta>, dia: LocalDate): Cuartos = TODO("T01")
+    fun dosisDelDia(pautas: List<Pauta>, dia: LocalDate): Cuartos = pautas.filter { p ->
+        !dia.isBefore(p.inicio) && when (val fr = p.frecuencia) {
+            Frecuencia.Diaria -> true
+            is Frecuencia.DiasDeSemana -> dia.dayOfWeek in fr.dias
+            is Frecuencia.CadaNDias -> java.time.temporal.ChronoUnit.DAYS.between(p.inicio, dia) % fr.n == 0L
+        }
+    }.sumOf { it.cantidad }
 
     /**
      * Stock disponible al empezar el día [dia], antes de sus tomas.
@@ -25,19 +31,55 @@ object CalculoStock {
      * - Compras posteriores a [dia] no cuentan.
      * - Las listas pueden traer otros medicamentos: usar solo los de base.medicamentoId.
      */
-    fun stockAlInicio(base: StockBase, compras: List<Compra>, pautas: List<Pauta>, dia: LocalDate): Cuartos =
-        TODO("T01")
+    fun stockAlInicio(base: StockBase, compras: List<Compra>, pautas: List<Pauta>, dia: LocalDate): Cuartos {
+        val porDia = comprasPorDia(base, compras)
+        val propias = pautas.filter { it.medicamentoId == base.medicamentoId }
+        val fin = maxFecha(dia, base.fecha)
+        var t = base.fecha
+        var s = base.cantidad
+        while (true) {
+            s += porDia[t] ?: 0
+            if (t == fin) return s
+            s = maxOf(0, s - dosisDelDia(propias, t))
+            t = t.plusDays(1)
+        }
+    }
 
     /**
      * Primer día >= [desde] (y >= base.fecha) que tiene dosis y no alcanza para completarla.
      * null si no pasa dentro de los HORIZONTE_DIAS siguientes. Tiene en cuenta las compras futuras.
      */
-    fun fechaAgotamiento(base: StockBase, compras: List<Compra>, pautas: List<Pauta>, desde: LocalDate): LocalDate? =
-        TODO("T01")
+    fun fechaAgotamiento(base: StockBase, compras: List<Compra>, pautas: List<Pauta>, desde: LocalDate): LocalDate? {
+        val porDia = comprasPorDia(base, compras)
+        val propias = pautas.filter { it.medicamentoId == base.medicamentoId }
+        val inicio = maxFecha(desde, base.fecha)
+        val fin = inicio.plusDays(HORIZONTE_DIAS.toLong())
+        var t = base.fecha
+        var s = base.cantidad
+        while (!t.isAfter(fin)) {
+            s += porDia[t] ?: 0
+            val d = dosisDelDia(propias, t)
+            if (!t.isBefore(inicio) && d > 0 && s < d) return t
+            s = maxOf(0, s - d)
+            t = t.plusDays(1)
+        }
+        return null
+    }
 
     /**
      * Un EstadoStock por cada medicamento activo que tenga StockBase, ordenados por medicamentoId.
      * stockHoy = stockAlInicio(hoy); agotamiento = fechaAgotamiento(desde = hoy).
      */
-    fun estados(datos: Datos, hoy: LocalDate): List<EstadoStock> = TODO("T01")
+    fun estados(datos: Datos, hoy: LocalDate): List<EstadoStock> = datos.medicamentos.filter { it.activo }.mapNotNull { m ->
+        datos.stocks.firstOrNull { it.medicamentoId == m.id }?.let { base ->
+            EstadoStock(m.id, stockAlInicio(base, datos.compras, datos.pautas, hoy),
+                fechaAgotamiento(base, datos.compras, datos.pautas, hoy))
+        }
+    }.sortedBy { it.medicamentoId }
+
+    private fun comprasPorDia(base: StockBase, compras: List<Compra>): Map<LocalDate, Int> = compras
+        .filter { it.medicamentoId == base.medicamentoId }
+        .filter { it.fecha.isAfter(base.fecha) || (it.fecha == base.fecha && it.registradoEn > base.registradoEn) }
+        .groupBy { it.fecha }
+        .mapValues { (_, v) -> v.sumOf { it.cantidad } }
 }

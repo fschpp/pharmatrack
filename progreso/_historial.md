@@ -1,0 +1,2 @@
+- Planificación: contratos, especificaciones, pruebas de aceptación y fichas de tareas (2026-12-08)
+- Kit completo: CLAUDE.md, README.md, PLAN.md, estado de ramas en estado.py y ensayo de T05 con una sesión nueva (2026-12-10)

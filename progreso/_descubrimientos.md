@@ -1,0 +1,6 @@
+- Desde una sesión de Claude no se llega a Maven ni a Google: la parte Android se compila solo en GitHub Actions.
+- El núcleo se compila y prueba en la sesión con `kotlin-compiler` de npm (`bash scripts/verificar.sh T01`).
+- Las versiones de Gradle y de las bibliotecas Android todavía no se compilaron nunca: eso lo confirma T00.
+- Si una receta dura lo mismo que el intervalo entre compras, un atraso no se recupera: colchón por defecto 14 días.
+- GitHub no deja que una sesión ni CI cambien .github/workflows/: ci.yml lo crea la persona en H1 y no se modifica desde ramas.
+- Ensayo de T05 con una sesión nueva: terminó con RESULTADO OK usando solo CLAUDE.md y el paquete de estado.py.

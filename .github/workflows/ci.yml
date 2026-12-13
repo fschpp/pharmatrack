@@ -1,0 +1,126 @@
+# Compila, prueba, integra las tareas terminadas y publica el APK. Las tareas no modifican este archivo.
+name: ci
+
+on:
+  push:
+    branches: [main, "tarea/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Revisar el plan y el alcance de la tarea
+        shell: bash
+        run: |
+          mkdir -p logs
+          python3 scripts/revisar_plan.py 2>&1 | tee logs/0-plan.log
+      - name: Pruebas del núcleo
+        shell: bash
+        run: bash scripts/verificar.sh 2>&1 | tee logs/1-nucleo.log
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: "8.14.3"
+          cache-read-only: false
+      - name: Clave de firma
+        shell: bash
+        env:
+          FIRMA_BASE64: ${{ secrets.FIRMA_BASE64 }}
+        run: |
+          if [ -n "$FIRMA_BASE64" ]; then
+            printf '%s' "$FIRMA_BASE64" | tr -d '[:space:]' | base64 -d > app/farmacia.keystore
+            echo propia > logs/firma.txt
+          else
+            echo temporal > logs/firma.txt
+          fi
+      - name: Compilar y probar la app
+        shell: bash
+        run: gradle --no-daemon --stacktrace :app:testDebugUnitTest :app:assembleDebug 2>&1 | tee logs/2-app.log
+      - uses: actions/upload-artifact@v6
+        with:
+          name: apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: logs-verificar
+          path: logs/
+
+  emulador:
+    needs: verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - id: hay
+        run: echo "prueba=$([ -f scripts/prueba_emulador.sh ] && echo si || echo no)" >> "$GITHUB_OUTPUT"
+      - if: steps.hay.outputs.prueba == 'si'
+        uses: actions/download-artifact@v7
+        with:
+          name: apk
+          path: apk
+      - name: Habilitar KVM
+        if: steps.hay.outputs.prueba == 'si'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Pruebas en emulador
+        if: steps.hay.outputs.prueba == 'si'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          script: bash scripts/prueba_emulador.sh apk/app-debug.apk
+      - uses: actions/upload-artifact@v6
+        if: always() && steps.hay.outputs.prueba == 'si'
+        with:
+          name: logs-emulador
+          path: logs/
+          if-no-files-found: ignore
+
+  informe:
+    needs: [verificar, emulador]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v7
+        continue-on-error: true
+        with:
+          pattern: logs-*
+          path: logs
+          merge-multiple: true
+      - uses: actions/download-artifact@v7
+        continue-on-error: true
+        with:
+          name: apk
+          path: apk
+      - name: Publicar el resultado e integrar
+        env:
+          RAMA: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+          RESULTADO: ${{ needs.verificar.result == 'success' && needs.emulador.result == 'success' && 'success' || 'failure' }}
+          NUMERO: ${{ github.run_number }}
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ci_informe.sh

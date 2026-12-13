@@ -1,0 +1,46 @@
+# PROGRESS
+<!-- Generado por scripts/estado.py: editar progreso/<ID>.md, no este archivo. -->
+
+## Current Focus
+Siguiente: T00 · Dejar el repo compilando en GitHub.
+
+## Todo List
+### [ ] Todo
+- [ ] T00 · Dejar el repo compilando en GitHub: lista
+- [ ] T01 · Consumo y stock: espera T00
+- [ ] T02 · Plan de compras y agrupación: espera T01
+- [ ] T03 · Pedidos de receta: espera T00
+- [ ] T04 · Avisos del día: espera T00
+- [ ] T05 · Formato de archivo y fusión: espera T00
+- [ ] T06 · Conversión de datos: espera T00
+- [ ] T07 · Repositorio y acciones: espera T01, T05, T06
+- [ ] T08 · Textos y contenido de la pantalla Hoy: espera T00
+- [ ] T09 · Sincronizador: espera T05
+- [ ] T10 · Prueba integral de tres meses: espera T02, T03, T04, T07
+- [ ] T11 · App de diagnóstico de Drive: espera T00, T05
+- [ ] H2 · Probar Drive en los dos celulares (persona): espera T11
+- [ ] T12 · Esqueleto de la app: espera T07, T11
+- [ ] T13 · Pantalla Hoy y flujo receta-compra: espera T02, T03, T08, T12
+- [ ] T14 · Pantalla de personas y médicos: espera T12
+- [ ] T15 · Pantalla de medicamentos, tomas y stock: espera T08, T12
+- [ ] T16 · Avisos en el celular: espera T02, T03, T04, T12
+- [ ] T17 · Datos compartidos por Drive: espera T09, T12, H2
+- [ ] T18 · Ajustes y permisos: espera T16
+- [ ] T19 · Prueba de punta a punta y versión final: espera T10, T13, T14, T15, T16, T17, T18
+- [ ] H3 · Instalar en los dos celulares y cargar los datos (persona): espera T19
+
+### [/] In Progress
+
+### [x] Done
+- [x] Planificación: contratos, especificaciones, pruebas de aceptación y fichas de tareas (2026-12-08)
+- [x] Kit completo: CLAUDE.md, README.md, PLAN.md, estado de ramas en estado.py y ensayo de T05 con una sesión nueva (2026-12-10)
+- [x] H1 · Crear el repositorio y cargar la clave de firma
+
+## Latest Blockers/Discoveries
+- (H1) El repositorio existe (si este archivo está en él, el kit ya fue subido). La clave de firma va en el secreto FIRMA_BASE64: si CI informa "firma: temporal", falta cargarlo (README, paso H1).
+- Desde una sesión de Claude no se llega a Maven ni a Google: la parte Android se compila solo en GitHub Actions.
+- El núcleo se compila y prueba en la sesión con `kotlin-compiler` de npm (`bash scripts/verificar.sh T01`).
+- Las versiones de Gradle y de las bibliotecas Android todavía no se compilaron nunca: eso lo confirma T00.
+- Si una receta dura lo mismo que el intervalo entre compras, un atraso no se recupera: colchón por defecto 14 días.
+- GitHub no deja que una sesión ni CI cambien .github/workflows/: ci.yml lo crea la persona en H1 y no se modifica desde ramas.
+- Ensayo de T05 con una sesión nueva: terminó con RESULTADO OK usando solo CLAUDE.md y el paquete de estado.py.

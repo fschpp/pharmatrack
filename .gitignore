@@ -1,0 +1,14 @@
+.herramientas/
+build/
+.gradle/
+local.properties
+logs/
+apk/
+__pycache__/
+# Nunca subir claves ni datos reales: el repositorio es público.
+*.keystore
+*.jks
+*NO_SUBIR*
+farmacia*.txt
+datos*.txt
+*.bak

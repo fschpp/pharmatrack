@@ -6,19 +6,18 @@ Siguiente: T11 · App de diagnóstico de Drive.
 
 ## Todo List
 ### [ ] Todo
-- [ ] T04 · Avisos del día: lista
 - [ ] T06 · Conversión de datos: lista
 - [ ] T07 · Repositorio y acciones: espera T06
 - [ ] T08 · Textos y contenido de la pantalla Hoy: lista
 - [ ] T09 · Sincronizador: lista
-- [ ] T10 · Prueba integral de tres meses: espera T04, T07
+- [ ] T10 · Prueba integral de tres meses: espera T07
 - [ ] T11 · App de diagnóstico de Drive: lista
 - [ ] H2 · Probar Drive en los dos celulares (persona): espera T11
 - [ ] T12 · Esqueleto de la app: espera T07, T11
 - [ ] T13 · Pantalla Hoy y flujo receta-compra: espera T08, T12
 - [ ] T14 · Pantalla de personas y médicos: espera T12
 - [ ] T15 · Pantalla de medicamentos, tomas y stock: espera T08, T12
-- [ ] T16 · Avisos en el celular: espera T04, T12
+- [ ] T16 · Avisos en el celular: espera T12
 - [ ] T17 · Datos compartidos por Drive: espera T09, T12, H2
 - [ ] T18 · Ajustes y permisos: espera T16
 - [ ] T19 · Prueba de punta a punta y versión final: espera T10, T13, T14, T15, T16, T17, T18
@@ -34,6 +33,7 @@ Siguiente: T11 · App de diagnóstico de Drive.
 - [x] T01 · Consumo y stock (2026-12-13, tarea/T01)
 - [x] T02 · Plan de compras y agrupación (2026-12-13, tarea/T02)
 - [x] T03 · Pedidos de receta (2026-12-13, tarea/T03)
+- [x] T04 · Avisos del día (2026-12-13, tarea/T04)
 - [x] T05 · Formato de archivo y fusión (2026-12-13, tarea/T05)
 
 ## Latest Blockers/Discoveries
@@ -46,6 +46,7 @@ Siguiente: T11 · App de diagnóstico de Drive.
 - (T01) implementado en CalculoStock.kt; scripts/verificar.sh T01: RESULTADO OK
 - (T02) implementado en PlanCompras.kt; scripts/verificar.sh T02: RESULTADO OK
 - (T03) implementado en PlanRecetas.kt; scripts/verificar.sh T03: RESULTADO OK
+- (T04) implementado en Avisos.kt; scripts/verificar.sh T04: RESULTADO OK
 - (T05) implementado en FormatoRegistros.kt; scripts/verificar.sh T05: RESULTADO OK
 - Desde una sesión de Claude no se llega a Maven ni a Google: la parte Android se compila solo en GitHub Actions.
 - El núcleo se compila y prueba en la sesión con `kotlin-compiler` de npm (`bash scripts/verificar.sh T01`).

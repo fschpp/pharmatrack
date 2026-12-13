@@ -1,0 +1,138 @@
+commit: 04ce6b03084bfb23b2000d2cf4dfd3d4cc320ca8
+rama: tarea/T00
+resultado: failure
+integrada: no
+firma: temporal
+
+===== logs/0-plan.log: líneas con errores =====
+===== logs/0-plan.log: final =====
+Plan OK
+
+===== logs/1-nucleo.log: líneas con errores =====
+===== logs/1-nucleo.log: final =====
+Descargando el compilador de Kotlin 2.2.20 desde npm...
+Compilando...
+RESULTADO: OK · 2 pasaron, 0 fallaron
+
+===== logs/2-app.log: líneas con errores =====
+7:* What went wrong:
+8-A problem occurred configuring root project 'farmacia'.
+9:> Could not resolve all artifacts for configuration 'classpath'.
+10:   > Could not resolve org.jetbrains.kotlin:kotlin-stdlib:2.0.21.
+11-     Required by:
+12-         root project :
+13:      > Could not resolve org.jetbrains.kotlin:kotlin-stdlib:2.0.21.
+14:         > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.0.21/kotlin-stdlib-2.0.21.pom'.
+15:            > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.0.21/kotlin-stdlib-2.0.21.pom'. Received status code 429 from server: Too Many Requests
+16:      > Could not resolve org.jetbrains.kotlin:kotlin-stdlib:2.0.21.
+17:         > Could not get resource 'https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-stdlib/2.0.21/kotlin-stdlib-2.0.21.pom'.
+18:            > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.0.21/kotlin-stdlib-2.0.21.pom'. Received status code 429 from server: Too Many Requests
+19:   > Could not resolve org.jetbrains.kotlin:kotlin-reflect:2.0.21.
+20-     Required by:
+21-         root project :
+22:      > Could not resolve org.jetbrains.kotlin:kotlin-reflect:2.0.21.
+23:         > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/2.0.21/kotlin-reflect-2.0.21.pom'.
+24:            > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/2.0.21/kotlin-reflect-2.0.21.pom'. Received status code 429 from server: Too Many Requests
+25:      > Could not resolve org.jetbrains.kotlin:kotlin-reflect:2.0.21.
+26:         > Could not get resource 'https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-reflect/2.0.21/kotlin-reflect-2.0.21.pom'.
+27:            > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/2.0.21/kotlin-reflect-2.0.21.pom'. Received status code 429 from server: Too Many Requests
+28:   > Could not resolve org.jetbrains:annotations:13.0.
+29-     Required by:
+30-         root project :
+31:      > Could not resolve org.jetbrains:annotations:13.0.
+32:         > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.pom'.
+33:            > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.pom'. Received status code 429 from server: Too Many Requests
+34:      > Could not resolve org.jetbrains:annotations:13.0.
+35:         > Could not get resource 'https://plugins.gradle.org/m2/org/jetbrains/annotations/13.0/annotations-13.0.pom'.
+36:            > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.pom'. Received status code 429 from server: Too Many Requests
+37:   > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.20.
+38-     Required by:
+39-         root project : > org.jetbrains.kotlin.android:org.jetbrains.kotlin.android.gradle.plugin:2.2.20
+40-         root project : > org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.2.20
+41:      > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.20.
+42:         > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.2.20/kotlin-gradle-plugin-2.2.20.pom'.
+43:            > Could not HEAD 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.2.20/kotlin-gradle-plugin-2.2.20.pom'. Received status code 429 from server: Too Many Requests
+44:      > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.20.
+45:         > Could not parse POM https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.2.20/kotlin-gradle-plugin-2.2.20.pom
+46:            > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.2.20.
+47:               > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.2.20.
+48:                  > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.2.20/kotlin-gradle-plugins-bom-2.2.20.pom'.
+49:                     > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.2.20/kotlin-gradle-plugins-bom-2.2.20.pom'. Received status code 429 from server: Too Many Requests
+50:               > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.2.20.
+51:                  > Could not get resource 'https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.2.20/kotlin-gradle-plugins-bom-2.2.20.pom'.
+52:                     > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.2.20/kotlin-gradle-plugins-bom-2.2.20.pom'. Received status code 429 from server: Too Many Requests
+53:   > Could not resolve org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.2.20.
+54-     Required by:
+55-         root project : > org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin:2.2.20
+56:      > Could not resolve org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.2.20.
+57:         > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/compose-compiler-gradle-plugin/2.2.20/compose-compiler-gradle-plugin-2.2.20.pom'.
+58:            > Could not HEAD 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/compose-compiler-gradle-plugin/2.2.20/compose-compiler-gradle-plugin-2.2.20.pom'. Received status code 429 from server: Too Many Requests
+59:   > Could not resolve org.apache.httpcomponents:httpmime:4.5.6.
+60-     Required by:
+61-         root project : > com.android.application:com.android.application.gradle.plugin:8.13.0 > com.android.tools.build:gradle:8.13.0
+62-         root project : > com.android.application:com.android.application.gradle.plugin:8.13.0 > com.android.tools.build:gradle:8.13.0 > com.android.tools:sdklib:31.13.0
+63-         root project : > com.android.application:com.android.application.gradle.plugin:8.13.0 > com.android.tools.build:gradle:8.13.0 > com.android.tools.analytics-library:crash:31.13.0
+64:      > Could not resolve org.apache.httpcomponents:httpmime:4.5.6.
+65:         > Could not get resource 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.pom'.
+66:            > Could not GET 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.pom'. Received status code 429 from server: Too Many Requests
+67:      > Could not resolve org.apache.httpcomponents:httpmime:4.5.6.
+68:         > Could not get resource 'https://plugins.gradle.org/m2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.pom'.
+69:            > Could not GET 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.pom'. Received status code 429 from server: Too Many Requests
+70:   > Could not resolve commons-io:commons-io:2.16.1.
+71-     Required by:
+72-         root project : > com.android.application:com.android.application.gradle.plugin:8.13.0 > com.android.tools.build:gradle:8.13.0
+73-         root project : > com.android.application:com.android.application.gradle.plugin:8.13.0 > com.android.tools.build:gradle:8.13.0 > androidx.databinding:databinding-compiler-common:8.13.0
+74:      > Could not resolve commons-io:commons-io:2.16.1.
+75:         > Could not get resource 'https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom'.
+76:            > Could not GET 'https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom'. Received status code 429 from server: Too Many Requests
+77:      > Could not resolve commons-io:commons-io:2.16.1.
+78:         > Could not get resource 'https://plugins.gradle.org/m2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom'.
+79:            > Could not GET 'https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom'. Received status code 429 from server: Too Many Requests
+80:   > Could not resolve org.ow2.asm:asm:9.8.
+81-     Required by:
+82-         root project : > com.android.application:com.android.application.gradle.plugin:8.13.0 > com.android.tools.build:gradle:8.13.0
+83-         root project : > com.android.application:com.android.application.gradle.plugin:8.13.0 > com.android.tools.build:gradle:8.13.0 > com.android.tools.lint:lint-typedef-remover:31.13.0
+84-         root project : > com.android.application:com.android.application.gradle.plugin:8.13.0 > com.android.tools.build:gradle:8.13.0 > com.android.tools.build:gradle-api:8.13.0
+85:      > Could not resolve org.ow2.asm:asm:9.8.
+86:         > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.8/asm-9.8.pom'.
+===== logs/2-app.log: final =====
+	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+	at org.gradle.launcher.daemon.server.exec.LogToClient.doBuild(LogToClient.java:63)
+	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
+	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+	at org.gradle.launcher.daemon.server.exec.EstablishBuildEnvironment.doBuild(EstablishBuildEnvironment.java:84)
+	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
+	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+	at org.gradle.launcher.daemon.server.exec.StartBuildOrRespondWithBusy$1.run(StartBuildOrRespondWithBusy.java:52)
+	at org.gradle.launcher.daemon.server.DaemonStateCoordinator.lambda$runCommand$0(DaemonStateCoordinator.java:321)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: org.gradle.internal.resource.transport.http.HttpErrorStatusCodeException: Could not GET 'https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.pom'. Received status code 429 from server: Too Many Requests
+	at org.gradle.internal.resource.transport.http.HttpClientHelper.processResponse(HttpClientHelper.java:251)
+	at org.gradle.internal.resource.transport.http.HttpClientHelper.performGet(HttpClientHelper.java:105)
+	at org.gradle.internal.resource.transport.http.HttpResourceAccessor.openResource(HttpResourceAccessor.java:45)
+	at org.gradle.internal.resource.transport.http.HttpResourceAccessor.openResource(HttpResourceAccessor.java:30)
+	at org.gradle.internal.resource.transfer.AbstractExternalResourceAccessor.withContent(AbstractExternalResourceAccessor.java:32)
+	at org.gradle.internal.resource.transfer.DefaultExternalResourceConnector.withContent(DefaultExternalResourceConnector.java:59)
+	at org.gradle.internal.resource.transfer.ProgressLoggingExternalResourceAccessor$DownloadOperation.call(ProgressLoggingExternalResourceAccessor.java:136)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.internal.resource.transfer.ProgressLoggingExternalResourceAccessor.withContent(ProgressLoggingExternalResourceAccessor.java:49)
+	at org.gradle.internal.resource.transfer.AccessorBackedExternalResource.withContentIfPresent(AccessorBackedExternalResource.java:103)
+	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.copyToCache(DefaultCacheAwareExternalResourceAccessor.java:188)
+	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.lambda$getResource$1(DefaultCacheAwareExternalResourceAccessor.java:86)
+	at org.gradle.cache.internal.ProducerGuard$AdaptiveProducerGuard.guardByKey(ProducerGuard.java:97)
+	at org.gradle.internal.resource.transfer.DefaultCacheAwareExternalResourceAccessor.getResource(DefaultCacheAwareExternalResourceAccessor.java:80)
+	at org.gradle.api.internal.artifacts.repositories.resolver.DefaultExternalResourceArtifactResolver.downloadByCoords(DefaultExternalResourceArtifactResolver.java:149)
+	... 250 more
+
+
+BUILD FAILED in 2m 51s

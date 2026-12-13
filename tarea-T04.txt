@@ -1,0 +1,5 @@
+commit: d04fee75c508b0d9ff9f894a46d3f88f083dacd9
+rama: tarea/T04
+resultado: success
+integrada: si
+firma: temporal

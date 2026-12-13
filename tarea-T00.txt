@@ -1,5 +1,5 @@
-commit: 532e289574283d173ad681f0c27fd46a8fdd2f45
+commit: 3bda2098a09bb764bbc23a4e073d8e5695ed978d
 rama: tarea/T00
 resultado: success
-integrada: no
+integrada: si
 firma: temporal

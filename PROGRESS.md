@@ -6,21 +6,20 @@ Siguiente: T11 · App de diagnóstico de Drive.
 
 ## Todo List
 ### [ ] Todo
-- [ ] T02 · Plan de compras y agrupación: lista
 - [ ] T03 · Pedidos de receta: lista
 - [ ] T04 · Avisos del día: lista
 - [ ] T06 · Conversión de datos: lista
 - [ ] T07 · Repositorio y acciones: espera T06
 - [ ] T08 · Textos y contenido de la pantalla Hoy: lista
 - [ ] T09 · Sincronizador: lista
-- [ ] T10 · Prueba integral de tres meses: espera T02, T03, T04, T07
+- [ ] T10 · Prueba integral de tres meses: espera T03, T04, T07
 - [ ] T11 · App de diagnóstico de Drive: lista
 - [ ] H2 · Probar Drive en los dos celulares (persona): espera T11
 - [ ] T12 · Esqueleto de la app: espera T07, T11
-- [ ] T13 · Pantalla Hoy y flujo receta-compra: espera T02, T03, T08, T12
+- [ ] T13 · Pantalla Hoy y flujo receta-compra: espera T03, T08, T12
 - [ ] T14 · Pantalla de personas y médicos: espera T12
 - [ ] T15 · Pantalla de medicamentos, tomas y stock: espera T08, T12
-- [ ] T16 · Avisos en el celular: espera T02, T03, T04, T12
+- [ ] T16 · Avisos en el celular: espera T03, T04, T12
 - [ ] T17 · Datos compartidos por Drive: espera T09, T12, H2
 - [ ] T18 · Ajustes y permisos: espera T16
 - [ ] T19 · Prueba de punta a punta y versión final: espera T10, T13, T14, T15, T16, T17, T18
@@ -34,6 +33,7 @@ Siguiente: T11 · App de diagnóstico de Drive.
 - [x] H1 · Crear el repositorio y cargar la clave de firma
 - [x] T00 · Dejar el repo compilando en GitHub (2026-12-13, tarea/T00)
 - [x] T01 · Consumo y stock (2026-12-13, tarea/T01)
+- [x] T02 · Plan de compras y agrupación (2026-12-13, tarea/T02)
 - [x] T05 · Formato de archivo y fusión (2026-12-13, tarea/T05)
 
 ## Latest Blockers/Discoveries
@@ -44,6 +44,7 @@ Siguiente: T11 · App de diagnóstico de Drive.
 - (T00) versiones que compilaron en CI: AGP 8.13.0, Gradle 8.14.3, Kotlin 2.2.20, BOM de Compose 2025.12.00, Java 17
 - (T00) firma del informe: temporal (falta cargar el secreto FIRMA_BASE64)
 - (T01) implementado en CalculoStock.kt; scripts/verificar.sh T01: RESULTADO OK
+- (T02) implementado en PlanCompras.kt; scripts/verificar.sh T02: RESULTADO OK
 - (T05) implementado en FormatoRegistros.kt; scripts/verificar.sh T05: RESULTADO OK
 - Desde una sesión de Claude no se llega a Maven ni a Google: la parte Android se compila solo en GitHub Actions.
 - El núcleo se compila y prueba en la sesión con `kotlin-compiler` de npm (`bash scripts/verificar.sh T01`).

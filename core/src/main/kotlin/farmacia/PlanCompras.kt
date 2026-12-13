@@ -37,7 +37,24 @@ object PlanCompras {
         comprasExtra: List<Compra> = emptyList(),
         desde: LocalDate = hoy,
         recetaLista: LocalDate? = null,
-    ): ItemVisita? = TODO("T02")
+    ): ItemVisita? {
+        val med = datos.medicamentos.firstOrNull { it.id == medicamentoId } ?: return null
+        if (!med.activo) return null
+        val base = datos.stocks.firstOrNull { it.medicamentoId == medicamentoId } ?: return null
+        val compras = (datos.compras + comprasExtra).filter { it.medicamentoId == medicamentoId }
+        val a = CalculoStock.fechaAgotamiento(base, compras, datos.pautas, desde) ?: return null
+        val l = a.minusDays(datos.config.colchonDias.toLong())
+        val porIntervalo = compras.maxByOrNull { it.fecha }?.fecha?.plusDays(maxOf(1, med.intervaloMinCompraDias).toLong())
+        val p = listOfNotNull(porIntervalo, recetaLista).maxOrNull()
+        return if (!l.isBefore(hoy) && (p == null || !p.isAfter(l))) {
+            val abre = l.minusDays(datos.config.adelantoMaxCompraDias.toLong())
+            val d = if (p == null) abre else maxFecha(p, abre)
+            ItemVisita(medicamentoId, Ventana(d, l), a, Urgencia.NORMAL)
+        } else {
+            val d = if (p == null) hoy else maxFecha(hoy, p)
+            ItemVisita(medicamentoId, Ventana(d, d), a, if (!d.isBefore(a)) Urgencia.FALTANTE else Urgencia.BAJO_COLCHON)
+        }
+    }
 
     /**
      * Visitas sugeridas a partir de hoy, en orden de fecha, mirando hoy + horizonteDias.
@@ -57,6 +74,35 @@ object PlanCompras {
      *      y registradoEn = Long.MAX_VALUE; su siguiente cálculo usa desde = V.
      * Los ítems de cada visita van ordenados por (agotamiento, medicamentoId).
      */
-    fun planificar(datos: Datos, hoy: LocalDate, horizonteDias: Int = Planificador.HORIZONTE_DIAS): List<Visita> =
-        TODO("T02")
+    fun planificar(datos: Datos, hoy: LocalDate, horizonteDias: Int = Planificador.HORIZONTE_DIAS): List<Visita> {
+        val fin = hoy.plusDays(horizonteDias.toLong())
+        val extra = mutableListOf<Compra>()
+        val desde = mutableMapOf<String, LocalDate>()
+        val receta = datos.medicamentos.associate { m -> m.id to recetaLista(datos, m, hoy) }.toMutableMap()
+        val visitas = mutableListOf<Visita>()
+        while (true) {
+            val proximas = datos.medicamentos.mapNotNull { m ->
+                proximaCompra(datos, m.id, hoy, extra, desde[m.id] ?: hoy, receta[m.id])
+            }
+            if (proximas.all { it.ventana.hasta.isAfter(fin) && it.agotamiento.isAfter(fin) }) return visitas
+            val v = proximas.minOf { it.ventana.hasta }
+            val items = proximas.filter { v in it.ventana }
+                .sortedWith(compareBy<ItemVisita> { it.agotamiento }.thenBy { it.medicamentoId })
+            visitas += Visita(v, items)
+            for (item in items) {
+                val med = datos.medicamentos.first { it.id == item.medicamentoId }
+                extra += Compra("plan-${med.id}-$v", med.id, v, med.comprimidosPorReceta * CUARTOS_POR_COMPRIMIDO, Long.MAX_VALUE)
+                desde[med.id] = v
+                receta[med.id] = null
+            }
+        }
+    }
+
+    private fun recetaLista(datos: Datos, m: Medicamento, hoy: LocalDate): LocalDate? {
+        val sinUsar = datos.recetas.filter { it.medicamentoId == m.id && it.estado != EstadoReceta.USADA }
+        if (sinUsar.any { it.estado == EstadoReceta.RECIBIDA }) return null
+        val demora = (datos.medicos.firstOrNull { it.id == m.medicoId }?.anticipacionDias ?: 0).toLong()
+        val pedida = sinUsar.firstOrNull { it.estado == EstadoReceta.PEDIDA }
+        return (pedida?.pedidaEl ?: hoy).plusDays(demora)
+    }
 }

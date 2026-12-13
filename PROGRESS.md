@@ -6,12 +6,11 @@ Siguiente: T11 · App de diagnóstico de Drive.
 
 ## Todo List
 ### [ ] Todo
-- [ ] T01 · Consumo y stock: lista
-- [ ] T02 · Plan de compras y agrupación: espera T01
+- [ ] T02 · Plan de compras y agrupación: lista
 - [ ] T03 · Pedidos de receta: lista
 - [ ] T04 · Avisos del día: lista
 - [ ] T06 · Conversión de datos: lista
-- [ ] T07 · Repositorio y acciones: espera T01, T06
+- [ ] T07 · Repositorio y acciones: espera T06
 - [ ] T08 · Textos y contenido de la pantalla Hoy: lista
 - [ ] T09 · Sincronizador: lista
 - [ ] T10 · Prueba integral de tres meses: espera T02, T03, T04, T07
@@ -34,6 +33,7 @@ Siguiente: T11 · App de diagnóstico de Drive.
 - [x] Kit completo: CLAUDE.md, README.md, PLAN.md, estado de ramas en estado.py y ensayo de T05 con una sesión nueva (2026-12-10)
 - [x] H1 · Crear el repositorio y cargar la clave de firma
 - [x] T00 · Dejar el repo compilando en GitHub (2026-12-13, tarea/T00)
+- [x] T01 · Consumo y stock (2026-12-13, tarea/T01)
 - [x] T05 · Formato de archivo y fusión (2026-12-13, tarea/T05)
 
 ## Latest Blockers/Discoveries
@@ -43,6 +43,7 @@ Siguiente: T11 · App de diagnóstico de Drive.
 - (T00) agregué el espejo de Maven Central de Google en settings.gradle.kts antes de mavenCentral()
 - (T00) versiones que compilaron en CI: AGP 8.13.0, Gradle 8.14.3, Kotlin 2.2.20, BOM de Compose 2025.12.00, Java 17
 - (T00) firma del informe: temporal (falta cargar el secreto FIRMA_BASE64)
+- (T01) implementado en CalculoStock.kt; scripts/verificar.sh T01: RESULTADO OK
 - (T05) implementado en FormatoRegistros.kt; scripts/verificar.sh T05: RESULTADO OK
 - Desde una sesión de Claude no se llega a Maven ni a Google: la parte Android se compila solo en GitHub Actions.
 - El núcleo se compila y prueba en la sesión con `kotlin-compiler` de npm (`bash scripts/verificar.sh T01`).

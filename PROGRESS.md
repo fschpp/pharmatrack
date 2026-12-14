@@ -2,11 +2,10 @@
 <!-- Generado por scripts/estado.py: editar progreso/<ID>.md, no este archivo. -->
 
 ## Current Focus
-Siguiente: T11 · App de diagnóstico de Drive.
+Retomar: T11 · App de diagnóstico de Drive.
 
 ## Todo List
 ### [ ] Todo
-- [ ] T11 · App de diagnóstico de Drive: lista
 - [ ] H2 · Probar Drive en los dos celulares (persona): espera T11
 - [ ] T12 · Esqueleto de la app: espera T11
 - [ ] T13 · Pantalla Hoy y flujo receta-compra: espera T12
@@ -19,6 +18,7 @@ Siguiente: T11 · App de diagnóstico de Drive.
 - [ ] H3 · Instalar en los dos celulares y cargar los datos (persona): espera T19
 
 ### [/] In Progress
+- [/] T11 · App de diagnóstico de Drive (tarea/T11)
 
 ### [x] Done
 - [x] Planificación: contratos, especificaciones, pruebas de aceptación y fichas de tareas (2026-12-08)
@@ -43,6 +43,7 @@ Siguiente: T11 · App de diagnóstico de Drive.
 - (T00) agregué el espejo de Maven Central de Google en settings.gradle.kts antes de mavenCentral()
 - (T00) versiones que compilaron en CI: AGP 8.13.0, Gradle 8.14.3, Kotlin 2.2.20, BOM de Compose 2025.12.00, Java 17
 - (T00) firma del informe: temporal (falta cargar el secreto FIRMA_BASE64)
+- (T00) Robolectric bajaba android-all de repo1.maven.org (429 en CI): app/build.gradle.kts apunta robolectric.dependency.repo.url al espejo de Google
 - (T01) implementado en CalculoStock.kt; scripts/verificar.sh T01: RESULTADO OK
 - (T02) implementado en PlanCompras.kt; scripts/verificar.sh T02: RESULTADO OK
 - (T03) implementado en PlanRecetas.kt; scripts/verificar.sh T03: RESULTADO OK
@@ -53,6 +54,7 @@ Siguiente: T11 · App de diagnóstico de Drive.
 - (T08) implementado en Presentacion.kt; scripts/verificar.sh T08: RESULTADO OK
 - (T09) implementado en Sincronizador.kt; scripts/verificar.sh T09: RESULTADO OK
 - (T10) la prueba integral pasó sin cambios: 20 compras en 6 idas en 90 días; verificar.sh --todas: 79 pasaron, 0 fallaron
+- (T11) escritos ArchivoDrive, ArchivosSync, Diagnostico, SelectorArchivos, DiagnosticoPantalla, MainActivity y pruebas; falta ver CI
 - Desde una sesión de Claude no se llega a Maven ni a Google: la parte Android se compila solo en GitHub Actions.
 - El núcleo se compila y prueba en la sesión con `kotlin-compiler` de npm (`bash scripts/verificar.sh T01`).
 - Las versiones de Gradle y de las bibliotecas Android todavía no se compilaron nunca: eso lo confirma T00.

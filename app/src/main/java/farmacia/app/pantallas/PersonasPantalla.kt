@@ -1,17 +1,26 @@
 package farmacia.app.pantallas
 
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
 import farmacia.app.AppEstado
+import farmacia.app.pantallas.personas.SeccionMedicos
+import farmacia.app.pantallas.personas.SeccionPersonas
 
-/** Versión mínima del esqueleto: la tarea de esta pantalla la reemplaza completa. */
 @Composable
 fun PersonasPantalla(estado: AppEstado) {
-    Box(Modifier.fillMaxSize().testTag("pantalla-personas")) {
-        Text("Personas")
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp).testTag("pantalla-personas"),
+        verticalArrangement = Arrangement.spacedBy(24.dp),
+    ) {
+        SeccionPersonas(estado)
+        SeccionMedicos(estado)
     }
 }

@@ -1,4 +1,4 @@
-commit: a95503c257b5afa180644866c37cf9bae0013489
+commit: 8992aba72a265ad6803c1618b43233272c8f3789
 rama: tarea/T16
 resultado: failure
 integrada: no
@@ -18,6 +18,9 @@ RESULTADO: OK · 79 pasaron, 0 fallaron
 
 ===== logs/2-app.log: líneas con errores =====
 ===== logs/2-app.log: final =====
+> Task :app:mergeDebugAssets
+> Task :app:processDebugUnitTestManifest
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :app:compressDebugAssets FROM-CACHE
 > Task :app:desugarDebugFileDependencies FROM-CACHE
 > Task :app:mergeDebugJniLibFolders
@@ -30,7 +33,11 @@ RESULTADO: OK · 79 pasaron, 0 fallaron
 > Task :app:bundleDebugClassesToRuntimeJar
 > Task :app:bundleDebugClassesToCompileJar
 > Task :app:generateDebugUnitTestConfig
+> Task :app:compileDebugUnitTestKotlin FROM-CACHE
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugJavaRes
+> Task :app:processDebugUnitTestJavaRes
+> Task :app:testDebugUnitTest
 > Task :app:dexBuilderDebug FROM-CACHE
 > Task :app:mergeDebugGlobalSynthetics FROM-CACHE
 > Task :app:mergeExtDexDebug FROM-CACHE
@@ -47,32 +54,57 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797224722384.json
 
-> Task :app:compileDebugUnitTestKotlin
-w: file:///home/runner/work/pharmatrack/pharmatrack/app/src/test/java/farmacia/app/avisos/AvisosTest.kt:83:56 'field type: Int' is deprecated. Deprecated in Java.
-
-> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
-> Task :app:processDebugUnitTestJavaRes
-> Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797224455246.json
-
-BUILD SUCCESSFUL in 41s
-48 actionable tasks: 29 executed, 19 from cache
+BUILD SUCCESSFUL in 32s
+48 actionable tasks: 28 executed, 20 from cache
 
 ===== logs/3-emulador.log: líneas con errores =====
 14:FALLA: la alarma no se reprogramó después de reiniciar
+15-List of devices attached
+16-emulator-5554	device
+17-
+18-12-14 05:07:50.884   499   533 V SystemServerTimingAsync: InitThreadPoolExec:Update app-ops uidState in case package farmacia.app changed took to complete: 1ms
+19-12-14 05:07:51.338   730   730 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+20-12-14 05:07:51.989   499   499 V StorageManagerService: Package farmacia.app does not have legacy storage
 ===== logs/3-emulador.log: final =====
-== Instalando apk/app-debug.apk
-Performing Streamed Install
-Success
-== Abriendo la app
-Starting: Intent { cmp=farmacia.app/.MainActivity }
-Status: ok
-LaunchState: COLD
 Activity: farmacia.app/.MainActivity
-TotalTime: 1688
-WaitTime: 1697
+TotalTime: 1752
+WaitTime: 1755
 Complete
 Alarma programada antes del reinicio: OK
 == Reiniciando el teléfono (sin abrir la app)
 FALLA: la alarma no se reprogramó después de reiniciar
+List of devices attached
+emulator-5554	device
+
+12-14 05:07:50.884   499   533 V SystemServerTimingAsync: InitThreadPoolExec:Update app-ops uidState in case package farmacia.app changed took to complete: 1ms
+12-14 05:07:51.338   730   730 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-14 05:07:51.989   499   499 V StorageManagerService: Package farmacia.app does not have legacy storage
+12-14 05:07:57.491     0     0 I init    : processing action (sys.boot_completed=1) from (/system/etc/init/hw/init.rc:1224)
+12-14 05:07:57.547     0     0 I init    : processing action (sys.boot_completed=1) from (/vendor/etc/init/hw/init.ranchu.rc:195)
+12-14 05:07:57.561     0     0 I init    : processing action (sys.boot_completed=1 && sys.bootstat.first_boot_completed=0) from (/system/etc/init/bootstat.rc:67)
+12-14 05:07:57.596     0     0 I init    : processing action (sys.boot_completed=1) from (/system/etc/init/dmesgd.rc:4)
+12-14 05:07:57.598     0     0 I init    : processing action (sys.boot_completed=1) from (/system/etc/init/flags_health_check.rc:7)
+12-14 05:07:57.601     0     0 I init    : processing action (persist.dbg.keep_debugfs_mounted= && ro.product.debugfs_restrictions.enabled=true && sys.boot_completed=1) from (/system/etc/init/init-debug.rc:15)
+12-14 05:07:57.606     0     0 I init    : processing action (sys.boot_completed=1) from (/system/etc/init/logd.rc:34)
+12-14 05:07:57.634     0     0 I init    : processing action (sys.boot_completed=1) from (/system/etc/init/perfetto.rc:130)
+12-14 05:07:57.688     0     0 I init    : processing action (sys.boot_completed=1 && sys.wifitracing.started=0) from (/system/etc/init/wifi.rc:28)
+12-14 05:07:57.538   499   537 I ActivityManager: Posting BOOT_COMPLETED user #0
+12-14 05:07:57.955     0     0 I init    : processing action (sys.boot_completed=1 && sys.wifitracing.started=1 && wifi.interface=*) from (/system/etc/init/wifi.rc:98)
+12-14 05:07:57.963   896   896 D ONSAutoboot: Received android.intent.action.LOCKED_BOOT_COMPLETED
+12-14 05:07:58.287   499  1447 I BroadcastQueue: BOOT_COMPLETED_BROADCAST_COMPLETION_LATENCY_REPORTED action:android.intent.action.LOCKED_BOOT_COMPLETED dispatchLatency:11 completeLatency:991 dispatchRealLatency:11 completeRealLatency:991 receiversSize:4 userId:0 userType:android.os.usertype.full.SYSTEM
+12-14 05:07:58.361   499   499 D FastPairService: onReceive: ACTION_BOOT_COMPLETED.
+12-14 05:07:58.369   896   896 I ImsResolver: Received BOOT_COMPLETED
+12-14 05:07:58.378  1015  1015 D CellBroadcastReceiver: onReceive Intent { act=android.intent.action.BOOT_COMPLETED flg=0x89000010 cmp=com.android.cellbroadcastreceiver.module/com.android.cellbroadcastreceiver.CellBroadcastReceiver (has extras) }
+12-14 05:07:58.382   896   896 I VvmSimStateTracker: android.intent.action.BOOT_COMPLETED
+12-14 05:07:58.595   805   805 D SafetyLabelChangesJobService: Received broadcast with intent action 'android.intent.action.BOOT_COMPLETED'
+12-14 05:07:58.637  1517  1517 D AlertReceiver: onReceive: a=android.intent.action.BOOT_COMPLETED Intent { act=android.intent.action.BOOT_COMPLETED flg=0x89000010 cmp=com.android.calendar/.alerts.AlertReceiver (has extras) }
+12-14 05:07:58.641   899   899 D BootBroadcastReceiver: refresh periodic job from action=android.intent.action.BOOT_COMPLETED
+12-14 05:07:59.864  1811  1811 D HeapDumpReceiver: onReceive(): Intent { act=android.intent.action.BOOT_COMPLETED flg=0x89000010 cmp=com.android.shell/.HeapDumpReceiver (has extras) }
+12-14 05:07:59.910   499   521 I BroadcastQueue: BOOT_COMPLETED_BROADCAST_COMPLETION_LATENCY_REPORTED action:android.intent.action.BOOT_COMPLETED dispatchLatency:-19769 completeLatency:2364 dispatchRealLatency:-19769 completeRealLatency:2364 receiversSize:48 userId:0 userType:android.os.usertype.full.SYSTEM
+12-14 05:07:59.910   499   526 I ActivityManager: Finished processing BOOT_COMPLETED for u0
+12-14 05:08:05.581   499   561 I AppsFilter: interaction: PackageSetting{1bfe5a2 farmacia.app/10141} -> PackageSetting{3f85233 com.android.camera2/10104} BLOCKED
+12-14 05:08:05.581   499   561 I AppsFilter: interaction: PackageSetting{1bfe5a2 farmacia.app/10141} -> PackageSetting{38b9f0 com.android.calendar/10099} BLOCKED
+12-14 05:08:05.581   499   561 I AppsFilter: interaction: PackageSetting{1bfe5a2 farmacia.app/10141} -> PackageSetting{6e7b69 com.android.rkpdapp/10125} BLOCKED
+12-14 05:08:05.581   499   561 I AppsFilter: interaction: PackageSetting{1bfe5a2 farmacia.app/10141} -> PackageSetting{4dab9ee com.android.inputmethod.latin/10109} BLOCKED

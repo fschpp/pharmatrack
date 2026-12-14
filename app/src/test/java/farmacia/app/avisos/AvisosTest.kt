@@ -129,7 +129,7 @@ class AvisosTest {
         assertEquals(2, gestor.allNotifications.size)
         assertEquals("2026-12-07", c.getSharedPreferences("avisos", Context.MODE_PRIVATE).getString("ultimoDia", null))
 
-        gestor.cancelAll()
+        (c.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancelAll()
         Revision.siCorresponde(c, en(11))
         assertEquals(0, gestor.allNotifications.size)
     }

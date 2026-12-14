@@ -48,9 +48,15 @@ for _ in $(seq 1 120); do
     sleep 2
 done
 [ "${listo:-}" = "1" ] || falla "el teléfono no terminó de arrancar"
-sleep 20
+sleep 10
 
-hay_alarma || falla "la alarma no se reprogramó después de reiniciar"
+# El receiver de arranque puede tardar en correr (desbloqueo del usuario, proceso en frío): esperamos hasta 90 s.
+reprogramada=no
+for _ in $(seq 1 30); do
+    if hay_alarma; then reprogramada=si; break; fi
+    sleep 3
+done
+[ "$reprogramada" = "si" ] || falla "la alarma no se reprogramó después de reiniciar"
 echo "Alarma programada después del reinicio: OK"
 
 adb logcat -d > logs/logcat-emulador.txt || true

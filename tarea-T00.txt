@@ -1,4 +1,4 @@
-commit: 3bda2098a09bb764bbc23a4e073d8e5695ed978d
+commit: 5572304ec1c15a5e3c544f361238035e1ccdd53e
 rama: tarea/T00
 resultado: success
 integrada: si

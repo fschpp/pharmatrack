@@ -47,6 +47,9 @@ android {
             isIncludeAndroidResources = true
             all {
                 // Sin esto el informe de CI no muestra por qué falló una prueba.
+                // Robolectric baja el Android de prueba de Maven Central, que da 429 a los runners de GitHub: usa el espejo de Google.
+                it.systemProperty("robolectric.dependency.repo.id", "espejo-central")
+                it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2/")
                 it.testLogging {
                     events("failed")
                     exceptionFormat = TestExceptionFormat.FULL

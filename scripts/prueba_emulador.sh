@@ -10,7 +10,9 @@ exec > >(tee -a logs/3-emulador.log) 2>&1
 
 falla() {
     echo "FALLA: $1"
+    adb devices || true
     adb shell dumpsys alarm | grep -n -B2 -A6 "$PAQUETE" | head -60 || true
+    adb logcat -d 2>/dev/null | grep -iE "farmacia|BOOT_COMPLETED|AndroidRuntime" | tail -30 || true
     exit 1
 }
 
@@ -33,8 +35,12 @@ echo "Alarma programada antes del reinicio: OK"
 
 echo "== Reiniciando el teléfono (sin abrir la app)"
 adb reboot
+# wait-for-device vuelve enseguida si el teléfono todavía no se apagó: primero esperamos a que se desconecte.
+timeout 90 adb wait-for-disconnect || echo "aviso: no se vio la desconexión"
+sleep 5
 adb wait-for-device
-for _ in $(seq 1 90); do
+listo=""
+for _ in $(seq 1 120); do
     listo=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)
     [ "$listo" = "1" ] && break
     sleep 2

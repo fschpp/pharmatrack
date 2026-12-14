@@ -2,16 +2,15 @@
 <!-- Generado por scripts/estado.py: editar progreso/<ID>.md, no este archivo. -->
 
 ## Current Focus
-Siguiente: T15 · Pantalla de medicamentos, tomas y stock.
+Siguiente: T16 · Avisos en el celular.
 
 ## Todo List
 ### [ ] Todo
 - [ ] H2 · Probar Drive en los dos celulares (persona): lista
-- [ ] T15 · Pantalla de medicamentos, tomas y stock: lista
 - [ ] T16 · Avisos en el celular: lista
 - [ ] T17 · Datos compartidos por Drive: espera H2
 - [ ] T18 · Ajustes y permisos: espera T16
-- [ ] T19 · Prueba de punta a punta y versión final: espera T15, T16, T17, T18
+- [ ] T19 · Prueba de punta a punta y versión final: espera T16, T17, T18
 - [ ] H3 · Instalar en los dos celulares y cargar los datos (persona): espera T19
 
 ### [/] In Progress
@@ -35,6 +34,7 @@ Siguiente: T15 · Pantalla de medicamentos, tomas y stock.
 - [x] T12 · Esqueleto de la app (2026-12-13, tarea/T12)
 - [x] T13 · Pantalla Hoy y flujo receta-compra (2026-12-13, tarea/T13)
 - [x] T14 · Pantalla de personas y médicos (2026-12-14, tarea/T14)
+- [x] T15 · Pantalla de medicamentos, tomas y stock (2026-12-14, tarea/T15)
 
 ## Latest Blockers/Discoveries
 - (H1) El repositorio existe (si este archivo está en él, el kit ya fue subido). La clave de firma va en el secreto FIRMA_BASE64: si CI informa "firma: temporal", falta cargarlo (README, paso H1).
@@ -60,6 +60,7 @@ Siguiente: T15 · Pantalla de medicamentos, tomas y stock.
 - (T12) Repos, AppEstado, ganchos, Navegacion, MainActivity y pantallas minimas con EsqueletoTest; CI en verde a la primera
 - (T13) HoyPantalla + DialogoCompra + HoyPantallaTest; CI verde en la segunda ronda (la primera falló por imports inexistentes en la prueba)
 - (T14) PersonasPantalla + SeccionPersonas + SeccionMedicos + DialogoBorrar + PersonasPantallaTest; CI verde en la segunda ronda (la primera: el boton del dialogo no esta en un scroll)
+- (T15) MedicamentosPantalla + Editor + Formulario + MedicamentosPantallaTest; CI verde a la primera
 - Desde una sesión de Claude no se llega a Maven ni a Google: la parte Android se compila solo en GitHub Actions.
 - El núcleo se compila y prueba en la sesión con `kotlin-compiler` de npm (`bash scripts/verificar.sh T01`).
 - Las versiones de Gradle y de las bibliotecas Android todavía no se compilaron nunca: eso lo confirma T00.

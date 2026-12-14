@@ -39,6 +39,11 @@ class PersonasPantallaTest {
         compose.waitForIdle()
     }
 
+    private fun confirmarBorrado() {
+        compose.onNodeWithTag("confirmar-borrado").performClick()
+        compose.waitForIdle()
+    }
+
     private fun existe(tag: String) = compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
 
     @Test
@@ -124,12 +129,12 @@ class PersonasPantallaTest {
         mostrar(estado)
 
         tocar("borrar-persona-p1")
-        tocar("confirmar-borrado")
+        confirmarBorrado()
         assertEquals(listOf("p2"), estado.datos.personas.map { it.id })
         assertNull(estado.error)
 
         tocar("borrar-persona-p2")
-        tocar("confirmar-borrado")
+        confirmarBorrado()
         assertNotNull(estado.error)
         assertEquals(listOf("p2"), estado.datos.personas.map { it.id })
     }

@@ -53,6 +53,11 @@ class PrimerUsoTest {
         compose.waitForIdle()
     }
 
+    private fun ir(tag: String) {
+        compose.onNodeWithTag(tag).performClick()
+        compose.waitForIdle()
+    }
+
     private fun escribir(tag: String, texto: String) {
         compose.onNodeWithTag(tag).performScrollTo().performTextReplacement(texto)
     }
@@ -83,7 +88,7 @@ class PrimerUsoTest {
         assertEquals(true, existe("todo-en-orden"))
 
         // 2. Personas
-        tocar("nav-personas")
+        ir("nav-personas")
         escribir("persona-nombre", "Persona 1")
         tocar("persona-guardar")
         escribir("medico-nombre", "Médico 1")
@@ -94,7 +99,7 @@ class PrimerUsoTest {
         val medicoId = estado().datos.medicos.single().id
 
         // 3. Remedios
-        tocar("nav-medicamentos")
+        ir("nav-medicamentos")
         tocar("agregar-medicamento")
         escribir("med-nombre", "Remedio A")
         tocar("med-persona-$personaId")
@@ -108,7 +113,7 @@ class PrimerUsoTest {
         val medId = estado().datos.medicamentos.single().id
 
         // 4. Hoy con datos
-        tocar("nav-hoy")
+        ir("nav-hoy")
         val gestion = "gestion-$medicoId-2026-12-07"
         assertEquals(true, existe(gestion))
         compose.onNode(dentroDe(gestion, "ATRASADA")).assertExists()

@@ -35,6 +35,16 @@ sleep 5
 hay_alarma || falla "la alarma no quedó programada después de abrir la app"
 echo "Alarma programada antes del reinicio: OK"
 
+# Android guarda con retraso que la app ya fue abierta ("stopped=false"). Si se reinicia antes, el sistema
+# la vuelve a ver como nunca abierta y no le entrega BOOT_COMPLETED: esperamos a que quede escrito.
+for _ in $(seq 1 30); do
+    estado=$(adb shell "dumpsys package $PAQUETE | grep -E 'stopped='" 2>/dev/null || true)
+    grep -q "stopped=false" <<<"$estado" && break
+    sleep 2
+done
+sleep 15
+adb shell sync || true
+
 echo "== Reiniciando el teléfono (sin abrir la app)"
 adb reboot
 # wait-for-device vuelve enseguida si el teléfono todavía no se apagó: primero esperamos a que se desconecte.

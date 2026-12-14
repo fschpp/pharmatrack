@@ -1,5 +1,5 @@
-commit: a26fd2df5199241d5cfc486135b8829dc9e561a5
+commit: 81a0c3c43e9754100f53f133a939211ebc7ad052
 rama: tarea/T13
 resultado: success
-integrada: no
+integrada: si
 firma: temporal

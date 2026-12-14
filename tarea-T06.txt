@@ -1,0 +1,5 @@
+commit: 8c1dd08f82b421ff333b7ec7a04f9bf2e8273976
+rama: tarea/T06
+resultado: success
+integrada: si
+firma: temporal

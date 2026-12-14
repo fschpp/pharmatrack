@@ -2,13 +2,11 @@
 <!-- Generado por scripts/estado.py: editar progreso/<ID>.md, no este archivo. -->
 
 ## Current Focus
-Esperando a una persona: H2 · Probar Drive en los dos celulares.
+Siguiente: T19 · Prueba de punta a punta y versión final.
 
 ## Todo List
 ### [ ] Todo
-- [ ] H2 · Probar Drive en los dos celulares (persona): lista
-- [ ] T17 · Datos compartidos por Drive: espera H2
-- [ ] T19 · Prueba de punta a punta y versión final: espera T17
+- [ ] T19 · Prueba de punta a punta y versión final: lista
 - [ ] H3 · Instalar en los dos celulares y cargar los datos (persona): espera T19
 
 ### [/] In Progress
@@ -29,11 +27,13 @@ Esperando a una persona: H2 · Probar Drive en los dos celulares.
 - [x] T09 · Sincronizador (2026-12-13, tarea/T09)
 - [x] T10 · Prueba integral de tres meses (2026-12-13, tarea/T10)
 - [x] T11 · App de diagnóstico de Drive (2026-12-13, tarea/T11)
+- [x] H2 · Probar Drive en los dos celulares (2026-12-14, main)
 - [x] T12 · Esqueleto de la app (2026-12-13, tarea/T12)
 - [x] T13 · Pantalla Hoy y flujo receta-compra (2026-12-13, tarea/T13)
 - [x] T14 · Pantalla de personas y médicos (2026-12-14, tarea/T14)
 - [x] T15 · Pantalla de medicamentos, tomas y stock (2026-12-14, tarea/T15)
 - [x] T16 · Avisos en el celular (2026-12-14, tarea/T16)
+- [x] T17 · Datos compartidos por Drive (2026-12-14, tarea/T17)
 - [x] T18 · Ajustes y permisos (2026-12-14, tarea/T18)
 
 ## Latest Blockers/Discoveries
@@ -57,6 +57,7 @@ Esperando a una persona: H2 · Probar Drive en los dos celulares.
 - (T11) ArchivoDrive, ArchivosSync, Diagnostico, SelectorArchivos, DiagnosticoPantalla y MainActivity con pruebas; CI en verde
 - (T11) Robolectric necesitó el espejo de Maven Central (se arregló en app/build.gradle.kts desde la rama de T00)
 - (T11) H2 puede empezar: el APK está en el último release (apk-N)
+- (H2) el usuario contó que la prueba de Drive pasa (PASA) en los dos celulares y que las notificaciones funcionan; la sincronización de medicamentos todavía no existe (es T17)
 - (T12) Repos, AppEstado, ganchos, Navegacion, MainActivity y pantallas minimas con EsqueletoTest; CI en verde a la primera
 - (T13) HoyPantalla + DialogoCompra + HoyPantallaTest; CI verde en la segunda ronda (la primera falló por imports inexistentes en la prueba)
 - (T14) PersonasPantalla + SeccionPersonas + SeccionMedicos + DialogoBorrar + PersonasPantallaTest; CI verde en la segunda ronda (la primera: el boton del dialogo no esta en un scroll)
@@ -64,6 +65,9 @@ Esperando a una persona: H2 · Probar Drive en los dos celulares.
 - (T16) Programador, Revision, AlarmaReceiver, ArranqueReceiver, RespaldoWorker, GanchoAvisos, manifiesto, scripts/prueba_emulador.sh y AvisosTest
 - (T16) el emulador fallaba tras el reinicio porque Android guarda con retraso que la app ya se abrio (stopped=true notLaunched=true) y el script reiniciaba 5 s despues de abrirla; ahora espera stopped=false + 15 s + sync, y la alarma hasta 90 s despues del reinicio. Artefacto del script, no de la app.
 - (T16) la app no pide el permiso POST_NOTIFICATIONS en tiempo de ejecucion: lo hace T18 (Ajustes); el script del emulador lo concede con adb
+- (T17) H2 hecho: el usuario confirmo que la prueba de Drive pasa en los dos celulares
+- (T17) GanchoSync (hilo unico, alIniciar/alCambiarDatos con 3 s de espera/sincronizarAhora/estado) + SyncPantalla (sin el diagnostico) + GanchoSyncTest; CI verde a la primera
+- (T17) limite conocido: tras una sincronizacion en segundo plano disparada por un cambio local, la pantalla abierta no se recarga sola; se actualiza al abrir la app o con Sincronizar ahora
 - (T18) AjustesPantalla + BloqueAvisos + BloquePermisos + AjustesPantallaTest; permiso REQUEST_IGNORE_BATTERY_OPTIMIZATIONS en el manifiesto; CI verde a la primera
 - (T18) la prueba de Ajustes hace Repos.reemplazar(estado.repo) porque Programador lee la configuracion de Repos
 - Desde una sesión de Claude no se llega a Maven ni a Google: la parte Android se compila solo en GitHub Actions.

@@ -1,77 +1,177 @@
-// T07 — Datos en el celular y acciones del usuario. Implementar los TODO sin cambiar las firmas.
-// Usa CalculoStock (T01), FormatoRegistros (T05) y Mapeo (T06).
 package farmacia
 
 import java.io.File
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import java.time.LocalDate
+import java.util.UUID
 
-/**
- * Un solo archivo en el formato de FormatoRegistros, con todos los registros (también los borrados).
- *
- * Lectura: si no existe, no hay datos. Si está dañado, leer "<archivo>.bak"; si tampoco se puede,
- *   dejar salir FormatoInvalido (nunca empezar de cero en silencio). Se lee en cada llamada.
- * Escritura: copiar el archivo actual a "<archivo>.bak" SOLO si se puede decodificar, escribir
- *   "<archivo>.tmp" y renombrarlo sobre el original (nunca queda un archivo a medias).
- * Marca de tiempo de cada operación: t = máximo(reloj(), mayor actualizadoEn guardado + 1).
- *   Ese t se usa como actualizadoEn y como registradoEn.
- * Los ids nuevos son UUID.randomUUID().toString(). Los métodos públicos van @Synchronized.
- */
 class Repositorio(
     private val archivo: File,
     private val reloj: () -> Long = System::currentTimeMillis,
 ) : AlmacenLocal {
-    override fun registros(): List<Registro> = TODO("T07")
+    private val copia = File(archivo.path + ".bak")
+    private val temporal = File(archivo.path + ".tmp")
 
-    /** FormatoRegistros.fusionar(propios, otros); solo escribe si algo cambió. */
-    override fun fusionar(otros: List<Registro>): Unit = TODO("T07")
+    private fun leer(f: File) = FormatoRegistros.decodificar(f.readText())
 
-    fun datos(): Datos = TODO("T07")
+    @Synchronized
+    override fun registros(): List<Registro> {
+        if (!archivo.exists()) return emptyList()
+        return try {
+            leer(archivo)
+        } catch (e: FormatoInvalido) {
+            if (!copia.exists()) throw e
+            leer(copia)
+        }
+    }
 
-    // guardar: crea o actualiza por id. IllegalArgumentException (mensaje en castellano) si:
-    // nombre en blanco; medico: anticipacionDias < 0 o noAntesDeDias < anticipacionDias;
-    // medicamento: comprimidosPorCaja, comprimidosPorReceta o intervaloMinCompraDias < 1;
-    // config: algún número de días < 0 u horaAviso fuera de 0..23.
-    fun guardar(persona: Persona): Unit = TODO("T07")
-    fun guardar(medico: Medico): Unit = TODO("T07")
+    private fun escribir(lista: List<Registro>) {
+        archivo.absoluteFile.parentFile?.mkdirs()
+        if (archivo.exists() && runCatching { leer(archivo) }.isSuccess) {
+            Files.copy(archivo.toPath(), copia.toPath(), StandardCopyOption.REPLACE_EXISTING)
+        }
+        temporal.writeText(FormatoRegistros.codificar(lista))
+        Files.move(temporal.toPath(), archivo.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
+    }
 
-    /** En un medicamento que ya existe conserva su `activo` guardado (se cambia solo con cambiarActivo). */
-    fun guardar(medicamento: Medicamento): Unit = TODO("T07")
-    fun guardar(config: Config): Unit = TODO("T07")
+    private fun marca(actuales: List<Registro>) = maxOf(reloj(), (actuales.maxOfOrNull { it.actualizadoEn } ?: 0L) + 1)
 
-    /**
-     * Reemplaza todas las pautas del medicamento (borra las que no están en la lista).
-     * Si ya hay StockBase, PRIMERO fija un recuento a [hoy] con el stock calculado con las pautas viejas.
-     */
-    fun reemplazarPautas(medicamentoId: String, pautas: List<Pauta>, hoy: LocalDate): Unit = TODO("T07")
+    private fun cambiar(bloque: (t: Long, d: Datos) -> List<Registro>) {
+        val actuales = registros()
+        val nuevos = bloque(marca(actuales), Mapeo.datos(actuales))
+        if (nuevos.isEmpty()) return
+        val porClave = actuales.associateBy { it.tipo to it.id }.toMutableMap()
+        nuevos.forEach { porClave[it.tipo to it.id] = it }
+        escribir(porClave.values.toList())
+    }
 
-    /** Nuevo StockBase: [cantidad] cuartos antes de las tomas de [hoy]. */
-    fun recontar(medicamentoId: String, cantidad: Cuartos, hoy: LocalDate): Unit = TODO("T07")
+    @Synchronized
+    override fun fusionar(otros: List<Registro>) {
+        val actuales = registros()
+        val fusion = FormatoRegistros.fusionar(actuales, otros)
+        if (fusion != FormatoRegistros.fusionar(actuales, emptyList())) escribir(fusion)
+    }
 
-    /**
-     * Sin efecto si ya está en ese estado. Con StockBase:
-     * al desactivar, recuenta el stock calculado a [hoy];
-     * al reactivar, vuelve a fechar en [hoy] la cantidad guardada (la pausa no consume).
-     */
-    fun cambiarActivo(medicamentoId: String, activo: Boolean, hoy: LocalDate): Unit = TODO("T07")
+    @Synchronized
+    fun datos(): Datos = Mapeo.datos(registros())
 
-    /** Crea una receta PEDIDA. Sin efecto si ya hay una PEDIDA o RECIBIDA. */
-    fun marcarRecetaPedida(medicamentoId: String, hoy: LocalDate): Unit = TODO("T07")
+    @Synchronized
+    fun guardar(persona: Persona) {
+        require(persona.nombre.isNotBlank()) { "Falta el nombre" }
+        cambiar { t, _ -> listOf(Mapeo.registro(persona, t)) }
+    }
 
-    /** La PEDIDA pasa a RECIBIDA. Si no había ninguna sin usar, crea una RECIBIDA. */
-    fun marcarRecetaRecibida(medicamentoId: String, hoy: LocalDate): Unit = TODO("T07")
+    @Synchronized
+    fun guardar(medico: Medico) {
+        require(medico.nombre.isNotBlank()) { "Falta el nombre" }
+        require(medico.anticipacionDias >= 0) { "La anticipación no puede ser negativa" }
+        require(medico.noAntesDeDias == null || medico.noAntesDeDias >= medico.anticipacionDias) {
+            "El límite no puede ser menor que la anticipación"
+        }
+        cambiar { t, _ -> listOf(Mapeo.registro(medico, t)) }
+    }
 
-    /**
-     * Agrega una compra de [cantidad] cuartos (> 0) con fecha [fecha] (puede ser pasada).
-     * Las recetas sin usar con pedidaEl <= fecha pasan a USADA.
-     */
-    fun registrarCompra(medicamentoId: String, cantidad: Cuartos, fecha: LocalDate): Unit = TODO("T07")
+    @Synchronized
+    fun guardar(medicamento: Medicamento) {
+        require(medicamento.nombre.isNotBlank()) { "Falta el nombre" }
+        require(medicamento.comprimidosPorCaja >= 1 && medicamento.comprimidosPorReceta >= 1) { "Cantidad inválida" }
+        require(medicamento.intervaloMinCompraDias >= 1) { "El intervalo debe ser de al menos un día" }
+        cambiar { t, d ->
+            val activo = d.medicamentos.firstOrNull { it.id == medicamento.id }?.activo ?: medicamento.activo
+            listOf(Mapeo.registro(medicamento.copy(activo = activo), t))
+        }
+    }
 
-    /** Borrar = marcar el registro como borrado (con campos vacíos). */
-    fun borrarMedicamento(id: String): Unit = TODO("T07")
+    @Synchronized
+    fun guardar(config: Config) {
+        require(config.colchonDias >= 0 && config.adelantoMaxCompraDias >= 0 && config.holguraRecetaDias >= 0) { "Días inválidos" }
+        require(config.horaAviso in 0..23) { "Hora inválida" }
+        cambiar { t, _ -> listOf(Mapeo.registro(config, t)) }
+    }
 
-    /** IllegalStateException si algún medicamento la usa. */
-    fun borrarPersona(id: String): Unit = TODO("T07")
+    private fun stockCalculado(d: Datos, medicamentoId: String, hoy: LocalDate): Cuartos? =
+        d.stocks.firstOrNull { it.medicamentoId == medicamentoId }
+            ?.let { CalculoStock.stockAlInicio(it, d.compras, d.pautas, hoy) }
 
-    /** IllegalStateException si algún medicamento lo usa. */
-    fun borrarMedico(id: String): Unit = TODO("T07")
+    @Synchronized
+    fun reemplazarPautas(medicamentoId: String, pautas: List<Pauta>, hoy: LocalDate) {
+        cambiar { t, d ->
+            val ancla = stockCalculado(d, medicamentoId, hoy)?.let { Mapeo.registro(StockBase(medicamentoId, it, hoy, t), t) }
+            val nuevas = pautas.map { it.copy(medicamentoId = medicamentoId) }
+            val ids = nuevas.map { it.id }.toSet()
+            val borradas = d.pautas.filter { it.medicamentoId == medicamentoId && it.id !in ids }
+                .map { Registro("pauta", it.id, t, true, emptyMap()) }
+            listOfNotNull(ancla) + borradas + nuevas.map { Mapeo.registro(it, t) }
+        }
+    }
+
+    @Synchronized
+    fun recontar(medicamentoId: String, cantidad: Cuartos, hoy: LocalDate) {
+        require(cantidad >= 0) { "Cantidad inválida" }
+        cambiar { t, _ -> listOf(Mapeo.registro(StockBase(medicamentoId, cantidad, hoy, t), t)) }
+    }
+
+    @Synchronized
+    fun cambiarActivo(medicamentoId: String, activo: Boolean, hoy: LocalDate) {
+        cambiar { t, d ->
+            val med = d.medicamentos.firstOrNull { it.id == medicamentoId }
+            if (med == null || med.activo == activo) return@cambiar emptyList()
+            val base = d.stocks.firstOrNull { it.medicamentoId == medicamentoId }
+            val cantidad = if (activo) base?.cantidad else stockCalculado(d, medicamentoId, hoy)
+            listOfNotNull(
+                Mapeo.registro(med.copy(activo = activo), t),
+                cantidad?.let { Mapeo.registro(StockBase(medicamentoId, it, hoy, t), t) },
+            )
+        }
+    }
+
+    private fun Datos.sinUsar(medicamentoId: String) =
+        recetas.filter { it.medicamentoId == medicamentoId && it.estado != EstadoReceta.USADA }
+
+    @Synchronized
+    fun marcarRecetaPedida(medicamentoId: String, hoy: LocalDate) {
+        cambiar { t, d ->
+            if (d.sinUsar(medicamentoId).isNotEmpty()) emptyList()
+            else listOf(Mapeo.registro(Receta(UUID.randomUUID().toString(), medicamentoId, EstadoReceta.PEDIDA, hoy), t))
+        }
+    }
+
+    @Synchronized
+    fun marcarRecetaRecibida(medicamentoId: String, hoy: LocalDate) {
+        cambiar { t, d ->
+            val pendientes = d.sinUsar(medicamentoId)
+            if (pendientes.any { it.estado == EstadoReceta.RECIBIDA }) return@cambiar emptyList()
+            val pedida = pendientes.firstOrNull()
+                ?: Receta(UUID.randomUUID().toString(), medicamentoId, EstadoReceta.PEDIDA, hoy)
+            listOf(Mapeo.registro(pedida.copy(estado = EstadoReceta.RECIBIDA, recibidaEl = hoy), t))
+        }
+    }
+
+    @Synchronized
+    fun registrarCompra(medicamentoId: String, cantidad: Cuartos, fecha: LocalDate) {
+        require(cantidad > 0) { "La cantidad debe ser mayor que cero" }
+        cambiar { t, d ->
+            val usadas = d.sinUsar(medicamentoId).filter { !it.pedidaEl.isAfter(fecha) }
+                .map { Mapeo.registro(it.copy(estado = EstadoReceta.USADA), t) }
+            usadas + Mapeo.registro(Compra(UUID.randomUUID().toString(), medicamentoId, fecha, cantidad, t), t)
+        }
+    }
+
+    private fun borrar(tipo: String, id: String) = cambiar { t, _ -> listOf(Registro(tipo, id, t, true, emptyMap())) }
+
+    @Synchronized
+    fun borrarMedicamento(id: String) = borrar("medicamento", id)
+
+    @Synchronized
+    fun borrarPersona(id: String) {
+        check(datos().medicamentos.none { it.personaId == id }) { "Tiene medicamentos cargados" }
+        borrar("persona", id)
+    }
+
+    @Synchronized
+    fun borrarMedico(id: String) {
+        check(datos().medicamentos.none { it.medicoId == id }) { "Tiene medicamentos cargados" }
+        borrar("medico", id)
+    }
 }

@@ -2,18 +2,17 @@
 <!-- Generado por scripts/estado.py: editar progreso/<ID>.md, no este archivo. -->
 
 ## Current Focus
-Siguiente: T13 · Pantalla Hoy y flujo receta-compra.
+Siguiente: T14 · Pantalla de personas y médicos.
 
 ## Todo List
 ### [ ] Todo
 - [ ] H2 · Probar Drive en los dos celulares (persona): lista
-- [ ] T13 · Pantalla Hoy y flujo receta-compra: lista
 - [ ] T14 · Pantalla de personas y médicos: lista
 - [ ] T15 · Pantalla de medicamentos, tomas y stock: lista
 - [ ] T16 · Avisos en el celular: lista
 - [ ] T17 · Datos compartidos por Drive: espera H2
 - [ ] T18 · Ajustes y permisos: espera T16
-- [ ] T19 · Prueba de punta a punta y versión final: espera T13, T14, T15, T16, T17, T18
+- [ ] T19 · Prueba de punta a punta y versión final: espera T14, T15, T16, T17, T18
 - [ ] H3 · Instalar en los dos celulares y cargar los datos (persona): espera T19
 
 ### [/] In Progress
@@ -35,6 +34,7 @@ Siguiente: T13 · Pantalla Hoy y flujo receta-compra.
 - [x] T10 · Prueba integral de tres meses (2026-12-13, tarea/T10)
 - [x] T11 · App de diagnóstico de Drive (2026-12-13, tarea/T11)
 - [x] T12 · Esqueleto de la app (2026-12-13, tarea/T12)
+- [x] T13 · Pantalla Hoy y flujo receta-compra (2026-12-13, tarea/T13)
 
 ## Latest Blockers/Discoveries
 - (H1) El repositorio existe (si este archivo está en él, el kit ya fue subido). La clave de firma va en el secreto FIRMA_BASE64: si CI informa "firma: temporal", falta cargarlo (README, paso H1).
@@ -58,6 +58,7 @@ Siguiente: T13 · Pantalla Hoy y flujo receta-compra.
 - (T11) Robolectric necesitó el espejo de Maven Central (se arregló en app/build.gradle.kts desde la rama de T00)
 - (T11) H2 puede empezar: el APK está en el último release (apk-N)
 - (T12) Repos, AppEstado, ganchos, Navegacion, MainActivity y pantallas minimas con EsqueletoTest; CI en verde a la primera
+- (T13) HoyPantalla + DialogoCompra + HoyPantallaTest; CI verde en la segunda ronda (la primera falló por imports inexistentes en la prueba)
 - Desde una sesión de Claude no se llega a Maven ni a Google: la parte Android se compila solo en GitHub Actions.
 - El núcleo se compila y prueba en la sesión con `kotlin-compiler` de npm (`bash scripts/verificar.sh T01`).
 - Las versiones de Gradle y de las bibliotecas Android todavía no se compilaron nunca: eso lo confirma T00.

@@ -7,15 +7,14 @@ Siguiente: T11 · App de diagnóstico de Drive.
 ## Todo List
 ### [ ] Todo
 - [ ] T07 · Repositorio y acciones: lista
-- [ ] T08 · Textos y contenido de la pantalla Hoy: lista
 - [ ] T09 · Sincronizador: lista
 - [ ] T10 · Prueba integral de tres meses: espera T07
 - [ ] T11 · App de diagnóstico de Drive: lista
 - [ ] H2 · Probar Drive en los dos celulares (persona): espera T11
 - [ ] T12 · Esqueleto de la app: espera T07, T11
-- [ ] T13 · Pantalla Hoy y flujo receta-compra: espera T08, T12
+- [ ] T13 · Pantalla Hoy y flujo receta-compra: espera T12
 - [ ] T14 · Pantalla de personas y médicos: espera T12
-- [ ] T15 · Pantalla de medicamentos, tomas y stock: espera T08, T12
+- [ ] T15 · Pantalla de medicamentos, tomas y stock: espera T12
 - [ ] T16 · Avisos en el celular: espera T12
 - [ ] T17 · Datos compartidos por Drive: espera T09, T12, H2
 - [ ] T18 · Ajustes y permisos: espera T16
@@ -35,6 +34,7 @@ Siguiente: T11 · App de diagnóstico de Drive.
 - [x] T04 · Avisos del día (2026-12-13, tarea/T04)
 - [x] T05 · Formato de archivo y fusión (2026-12-13, tarea/T05)
 - [x] T06 · Conversión de datos (2026-12-13, tarea/T06)
+- [x] T08 · Textos y contenido de la pantalla Hoy (2026-12-13, tarea/T08)
 
 ## Latest Blockers/Discoveries
 - (H1) El repositorio existe (si este archivo está en él, el kit ya fue subido). La clave de firma va en el secreto FIRMA_BASE64: si CI informa "firma: temporal", falta cargarlo (README, paso H1).
@@ -49,6 +49,7 @@ Siguiente: T11 · App de diagnóstico de Drive.
 - (T04) implementado en Avisos.kt; scripts/verificar.sh T04: RESULTADO OK
 - (T05) implementado en FormatoRegistros.kt; scripts/verificar.sh T05: RESULTADO OK
 - (T06) implementado en Mapeo.kt; scripts/verificar.sh T06: RESULTADO OK
+- (T08) implementado en Presentacion.kt; scripts/verificar.sh T08: RESULTADO OK
 - Desde una sesión de Claude no se llega a Maven ni a Google: la parte Android se compila solo en GitHub Actions.
 - El núcleo se compila y prueba en la sesión con `kotlin-compiler` de npm (`bash scripts/verificar.sh T01`).
 - Las versiones de Gradle y de las bibliotecas Android todavía no se compilaron nunca: eso lo confirma T00.

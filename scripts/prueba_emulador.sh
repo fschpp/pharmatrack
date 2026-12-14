@@ -12,7 +12,9 @@ falla() {
     echo "FALLA: $1"
     adb devices || true
     adb shell dumpsys alarm | grep -n -B2 -A6 "$PAQUETE" | head -60 || true
-    adb logcat -d 2>/dev/null | grep -iE "farmacia|BOOT_COMPLETED|AndroidRuntime" | tail -30 || true
+    adb shell "dumpsys package $PAQUETE | grep -iE 'stopped|BOOT_COMPLETED|ArranqueReceiver|firstInstallTime'" | head -20 || true
+    adb shell "ps -A | grep farmacia" || echo "(el proceso de la app no está corriendo)"
+    adb logcat -d 2>/dev/null | grep -E "FarmaciaAvisos|AndroidRuntime|farmacia\.app" | grep -v AppsFilter | tail -40 || true
     exit 1
 }
 

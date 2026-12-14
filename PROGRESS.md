@@ -6,8 +6,7 @@ Siguiente: T11 · App de diagnóstico de Drive.
 
 ## Todo List
 ### [ ] Todo
-- [ ] T06 · Conversión de datos: lista
-- [ ] T07 · Repositorio y acciones: espera T06
+- [ ] T07 · Repositorio y acciones: lista
 - [ ] T08 · Textos y contenido de la pantalla Hoy: lista
 - [ ] T09 · Sincronizador: lista
 - [ ] T10 · Prueba integral de tres meses: espera T07
@@ -35,6 +34,7 @@ Siguiente: T11 · App de diagnóstico de Drive.
 - [x] T03 · Pedidos de receta (2026-12-13, tarea/T03)
 - [x] T04 · Avisos del día (2026-12-13, tarea/T04)
 - [x] T05 · Formato de archivo y fusión (2026-12-13, tarea/T05)
+- [x] T06 · Conversión de datos (2026-12-13, tarea/T06)
 
 ## Latest Blockers/Discoveries
 - (H1) El repositorio existe (si este archivo está en él, el kit ya fue subido). La clave de firma va en el secreto FIRMA_BASE64: si CI informa "firma: temporal", falta cargarlo (README, paso H1).
@@ -48,6 +48,7 @@ Siguiente: T11 · App de diagnóstico de Drive.
 - (T03) implementado en PlanRecetas.kt; scripts/verificar.sh T03: RESULTADO OK
 - (T04) implementado en Avisos.kt; scripts/verificar.sh T04: RESULTADO OK
 - (T05) implementado en FormatoRegistros.kt; scripts/verificar.sh T05: RESULTADO OK
+- (T06) implementado en Mapeo.kt; scripts/verificar.sh T06: RESULTADO OK
 - Desde una sesión de Claude no se llega a Maven ni a Google: la parte Android se compila solo en GitHub Actions.
 - El núcleo se compila y prueba en la sesión con `kotlin-compiler` de npm (`bash scripts/verificar.sh T01`).
 - Las versiones de Gradle y de las bibliotecas Android todavía no se compilaron nunca: eso lo confirma T00.

@@ -1,5 +1,5 @@
-commit: 1018a364a05966c29a947dad366db4392f8caa58
+commit: 2cf741b9816008bca21bb3db01003103908e94e8
 rama: tarea/T19
 resultado: success
-integrada: no
+integrada: si
 firma: temporal

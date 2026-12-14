@@ -2,12 +2,11 @@
 <!-- Generado por scripts/estado.py: editar progreso/<ID>.md, no este archivo. -->
 
 ## Current Focus
-Siguiente: T19 · Prueba de punta a punta y versión final.
+Esperando a una persona: H3 · Instalar en los dos celulares y cargar los datos.
 
 ## Todo List
 ### [ ] Todo
-- [ ] T19 · Prueba de punta a punta y versión final: lista
-- [ ] H3 · Instalar en los dos celulares y cargar los datos (persona): espera T19
+- [ ] H3 · Instalar en los dos celulares y cargar los datos (persona): lista
 
 ### [/] In Progress
 
@@ -35,6 +34,7 @@ Siguiente: T19 · Prueba de punta a punta y versión final.
 - [x] T16 · Avisos en el celular (2026-12-14, tarea/T16)
 - [x] T17 · Datos compartidos por Drive (2026-12-14, tarea/T17)
 - [x] T18 · Ajustes y permisos (2026-12-14, tarea/T18)
+- [x] T19 · Prueba de punta a punta y versión final (2026-12-14, tarea/T19)
 
 ## Latest Blockers/Discoveries
 - (H1) El repositorio existe (si este archivo está en él, el kit ya fue subido). La clave de firma va en el secreto FIRMA_BASE64: si CI informa "firma: temporal", falta cargarlo (README, paso H1).
@@ -70,6 +70,11 @@ Siguiente: T19 · Prueba de punta a punta y versión final.
 - (T17) limite conocido: tras una sincronizacion en segundo plano disparada por un cambio local, la pantalla abierta no se recarga sola; se actualiza al abrir la app o con Sincronizar ahora
 - (T18) AjustesPantalla + BloqueAvisos + BloquePermisos + AjustesPantallaTest; permiso REQUEST_IGNORE_BATTERY_OPTIMIZATIONS en el manifiesto; CI verde a la primera
 - (T18) la prueba de Ajustes hace Repos.reemplazar(estado.repo) porque Programador lee la configuracion de Repos
+- (T19) PrimerUsoTest (prueba A, interfaz real: carga de personas, medico, remedio, avisos, pedido de receta, compra) y DosCelularesTest (prueba B: dos archivos de Drive); ambas pasaron sin encontrar defectos en el codigo
+- (T19) README: repo pharmatrack, H3 con los nombres reales de pantallas y botones, como actualizar, que hacer si no llegan avisos o no se sincroniza
+- (T19) verificar.sh --todas: 79 pasaron, 0 fallaron
+- (T19) rondas de CI: 1 (import inexistente), 2 (pestañas sin scroll en la prueba), 3 verde
+- (T19) firma: ver el release (temporal hasta que se cargue el secreto FIRMA_BASE64)
 - Desde una sesión de Claude no se llega a Maven ni a Google: la parte Android se compila solo en GitHub Actions.
 - El núcleo se compila y prueba en la sesión con `kotlin-compiler` de npm (`bash scripts/verificar.sh T01`).
 - Las versiones de Gradle y de las bibliotecas Android todavía no se compilaron nunca: eso lo confirma T00.

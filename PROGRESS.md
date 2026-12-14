@@ -6,7 +6,6 @@ Siguiente: T11 · App de diagnóstico de Drive.
 
 ## Todo List
 ### [ ] Todo
-- [ ] T09 · Sincronizador: lista
 - [ ] T10 · Prueba integral de tres meses: lista
 - [ ] T11 · App de diagnóstico de Drive: lista
 - [ ] H2 · Probar Drive en los dos celulares (persona): espera T11
@@ -15,7 +14,7 @@ Siguiente: T11 · App de diagnóstico de Drive.
 - [ ] T14 · Pantalla de personas y médicos: espera T12
 - [ ] T15 · Pantalla de medicamentos, tomas y stock: espera T12
 - [ ] T16 · Avisos en el celular: espera T12
-- [ ] T17 · Datos compartidos por Drive: espera T09, T12, H2
+- [ ] T17 · Datos compartidos por Drive: espera T12, H2
 - [ ] T18 · Ajustes y permisos: espera T16
 - [ ] T19 · Prueba de punta a punta y versión final: espera T10, T13, T14, T15, T16, T17, T18
 - [ ] H3 · Instalar en los dos celulares y cargar los datos (persona): espera T19
@@ -35,6 +34,7 @@ Siguiente: T11 · App de diagnóstico de Drive.
 - [x] T06 · Conversión de datos (2026-12-13, tarea/T06)
 - [x] T07 · Repositorio y acciones (2026-12-13, tarea/T07)
 - [x] T08 · Textos y contenido de la pantalla Hoy (2026-12-13, tarea/T08)
+- [x] T09 · Sincronizador (2026-12-13, tarea/T09)
 
 ## Latest Blockers/Discoveries
 - (H1) El repositorio existe (si este archivo está en él, el kit ya fue subido). La clave de firma va en el secreto FIRMA_BASE64: si CI informa "firma: temporal", falta cargarlo (README, paso H1).
@@ -51,6 +51,7 @@ Siguiente: T11 · App de diagnóstico de Drive.
 - (T06) implementado en Mapeo.kt; scripts/verificar.sh T06: RESULTADO OK
 - (T07) implementado en Repositorio.kt; scripts/verificar.sh T07: RESULTADO OK
 - (T08) implementado en Presentacion.kt; scripts/verificar.sh T08: RESULTADO OK
+- (T09) implementado en Sincronizador.kt; scripts/verificar.sh T09: RESULTADO OK
 - Desde una sesión de Claude no se llega a Maven ni a Google: la parte Android se compila solo en GitHub Actions.
 - El núcleo se compila y prueba en la sesión con `kotlin-compiler` de npm (`bash scripts/verificar.sh T01`).
 - Las versiones de Gradle y de las bibliotecas Android todavía no se compilaron nunca: eso lo confirma T00.
